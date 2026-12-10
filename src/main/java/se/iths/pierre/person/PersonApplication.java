@@ -71,7 +71,7 @@ public class PersonApplication implements CommandLineRunner {
                     //double income = Double.parseDouble((IO.readln("Income")));
                     Person person = new Person(firstName, lastName, dob, income);
                     personRepository.save(person);
-                    IO.println("person save");
+                    IO.println("person saved");
 
 
                 }
