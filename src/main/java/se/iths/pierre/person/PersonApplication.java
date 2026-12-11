@@ -5,7 +5,9 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import se.iths.pierre.person.model.Person;
+import se.iths.pierre.person.model.Task;
 import se.iths.pierre.person.repository.PersonRepository;
+import se.iths.pierre.person.repository.TaskRepository;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -17,16 +19,20 @@ public class PersonApplication implements CommandLineRunner {
 
     private final PersonRepository personRepository;     //private attribut är privat
     //final kan inte tilldelas igen
+    private final TaskRepository taskRepository;
+
 
     @Autowired
-    public PersonApplication(PersonRepository personRepository) {
+    public PersonApplication(PersonRepository personRepository,
+                             TaskRepository taskRepository) {
         this.personRepository = personRepository;
+        this.taskRepository = taskRepository;
 
         //Dependency injection  PersonRepository interfacet hanterar databasoperationer
         //personRepository objekt Springboot skickar in genom konstruktorn
         //this.personReposiTory klassens attribut
-
-    }
+        //Dependency injection  TaskRepository interfacet hanterar databasoperationer
+    }    //Dependency injection  TaskRepository objekt Springboot skickar in genom konstruktorn
 
     public static void main(String[] args) {
         SpringApplication.run(PersonApplication.class, args);
@@ -35,6 +41,13 @@ public class PersonApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+
+        Person existingperson = personRepository.findById(2).orElseThrow();
+        Task task = new Task("Answer email", existingperson);
+        Task task1 = new Task("Project", existingperson);
+        taskRepository.save(task);
+        taskRepository.save(task1);
+        IO.println("Task saved");
 
         boolean running = true;
 

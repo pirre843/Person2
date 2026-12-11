@@ -3,10 +3,15 @@ package se.iths.pierre.person.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 
-public class Person {
+public class Person {                  //mappedBy hänvisar attribut till pers.
+    @OneToMany(mappedBy = "person")//en person kan ha många uppgifter.
+    private List<Task> tasks = new ArrayList<>();
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -91,4 +96,22 @@ public class Person {
         this.income = income;
 //konstruktor
     }
+
+    public void addTask(Task task) {
+        addTask(task);
+        task.setPerson(this);
+    }
+
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(List<Task> tasks) {
+        this.tasks = tasks;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
 }
